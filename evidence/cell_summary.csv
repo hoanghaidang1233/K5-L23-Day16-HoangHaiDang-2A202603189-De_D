@@ -1,0 +1,13 @@
+cell_id,so_anh_truoc_gop,so_canh_sau_gop_phash,so_drive_doi_chieu,target,thieu_theo_anh,thieu_theo_canh_phash,thieu_theo_drive
+city_day_clear,339,8,3,3,0,0,0
+city_day_rain,0,0,0,3,3,3,3
+city_night,0,0,0,3,3,3,3
+residential_day_clear,0,0,0,3,3,3,3
+residential_day_rain,0,0,0,3,3,3,3
+residential_night,0,0,0,3,3,3,3
+road_day_clear,0,0,0,3,3,3,3
+road_day_rain,0,0,0,3,3,3,3
+road_night,0,0,0,3,3,3,3
+campus_day_clear,0,0,0,3,3,3,3
+campus_day_rain,0,0,0,3,3,3,3
+campus_night,0,0,0,3,3,3,3

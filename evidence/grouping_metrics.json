@@ -1,0 +1,102 @@
+{
+  "N_img": 339,
+  "N_scene_phash": 8,
+  "ty_le_gop": {
+    "tu": 331,
+    "mau": 339
+  },
+  "so_o_dat_theo_anh": {
+    "tu": 1,
+    "mau": 12
+  },
+  "so_o_dat_theo_canh_phash": {
+    "tu": 1,
+    "mau": 12
+  },
+  "so_o_dat_theo_drive": {
+    "tu": 1,
+    "mau": 12
+  },
+  "tong_thieu_theo_anh": {
+    "tu": 33,
+    "mau": 36
+  },
+  "tong_thieu_theo_canh_phash": {
+    "tu": 33,
+    "mau": 36
+  },
+  "tong_thieu_theo_drive": {
+    "tu": 33,
+    "mau": 36
+  },
+  "unknown": {
+    "cell_id": 0,
+    "scene_id": 0
+  },
+  "doi_chieu_drive_id": {
+    "so_drive": 3,
+    "so_cum_theo_drive": {
+      "2011_09_26_drive_0001": 1,
+      "2011_09_26_drive_0002": 1,
+      "2011_09_26_drive_0005": 6
+    },
+    "cum_tron_nhieu_drive": 0,
+    "cap_cung_cum_khac_drive": {
+      "tu": 0,
+      "mau": 11694
+    },
+    "cap_cung_drive_khac_cum": {
+      "tu": 8791,
+      "mau": 20485
+    },
+    "frame_lien_ke_vuot_nguong": {
+      "tu": 10,
+      "mau": 336
+    },
+    "hamming_khac_drive_min": 14
+  },
+  "tong_so_cap": 57291,
+  "cap_hamming_duoi_nguong": 1328,
+  "cap_cung_cum": 11694,
+  "kiem_bang_mat": {
+    "da_kiem": {
+      "tu": 530,
+      "mau": 530
+    },
+    "do_chinh_xac_gop": {
+      "tu": 383,
+      "mau": 528
+    },
+    "gop_sai_grouped_true_nd_false": {
+      "tu": 145,
+      "mau": 528
+    },
+    "bo_sot_grouped_false_nd_true": {
+      "tu": 0,
+      "mau": 2
+    },
+    "theo_loai": {
+      "bien_9_10": {
+        "near_duplicate_true": {
+          "tu": 351,
+          "mau": 460
+        },
+        "grouped_true": 460
+      },
+      "gan_nguong_11_14": {
+        "near_duplicate_true": {
+          "tu": 14,
+          "mau": 20
+        },
+        "grouped_true": 18
+      },
+      "gop_ngau_nhien": {
+        "near_duplicate_true": {
+          "tu": 18,
+          "mau": 50
+        },
+        "grouped_true": 50
+      }
+    }
+  }
+}

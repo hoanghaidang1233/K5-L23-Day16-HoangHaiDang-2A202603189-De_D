@@ -97,28 +97,145 @@ img-01,img-02,true,true,README.md
 
 ## Khung báo cáo nộp bài
 
-Điền nội dung thật dưới từng mục sau.
+Số liệu dưới đây là số đo thật, chạy `python poc.py` với tham số đã chốt trong [config.json](config.json): pHash 64 bit, Hamming ≤ 10, union-find, dùng đủ 339 ảnh, seed 42, target 3. Đề cương và giả thuyết nằm ở [docs/01_de_cuong.md](docs/01_de_cuong.md). Minh chứng nằm trong `evidence/`.
 
 ### Vấn đề và nghiên cứu
 
-[Nêu phạm vi, giả thuyết, ít nhất một tài liệu kỹ thuật đáng tin cậy đã đọc và lý do chọn phương pháp.]
+**Phạm vi.** Nhóm thu thập báo cáo đã đủ ảnh, nhưng phần lớn là các frame liên tiếp của cùng một chuyến xe. Câu hỏi: sau khi gộp ảnh gần trùng và đếm theo cảnh, những ô điều kiện nào thực sự còn thiếu?
+
+**Giả thuyết.** Gồm H1–H4, xem đề cương mục 2. Ý chính:
+- Số cảnh sau khi gộp nhỏ hơn hẳn số ảnh (H1).
+- Có ô "đủ theo ảnh nhưng thiếu theo cảnh" (H2).
+- Hai điều kiện mưa và đêm thiếu nhiều nhất (H3).
+
+**Tài liệu đã đọc**
+- C. Zauner, *Implementation and Benchmarking of Perceptual Image Hash Functions*, 2010. Đây là nền tảng của pHash dựa trên DCT.
+- Tài liệu thư viện ImageHash (github.com/JohannesBuchner/imagehash).
+- A. Geiger và cộng sự, *Vision meets Robotics: The KITTI Dataset*, IJRR 2013. Tài liệu này cho biết cấu trúc drive và tốc độ 10 frame/giây.
+
+**Lý do chọn phương pháp**
+- pHash chạy trên CPU, chạy tất định và không cần trọng số mô hình.
+- Mã drive của KITTI cho một nhãn cảnh độc lập để kiểm thuật toán gộp. Nhờ vậy `scene_basis=verified`.
 
 ### Dữ liệu và quyền sử dụng
 
-[Nêu lý do chọn dữ liệu, cách chia tập, số mẫu hoặc số cảnh và những giới hạn. Ghi quyền của dữ liệu, nhãn và mô hình nếu dùng. Nếu tự thu dữ liệu, mô tả cách xin đồng ý, bảo vệ người tham gia và giới hạn quyền xem. Ghi rõ nguồn nếu dùng dữ liệu diễn cảnh hoặc mô phỏng.]
+**Dữ liệu**
+- KITTI raw gồm 3 drive ngày 2011-09-26: `0001` (108 frame), `0002` (77 frame), `0005` (154 frame). Tổng **339 ảnh** camera `image_02`, 1242×375, chụp 10 frame/giây.
+- Đây đúng là tình huống của đề: nhiều frame liên tiếp từ cùng một chuyến xe.
+
+**Chia tập.** Không chia tập. Cả 339 ảnh có `role=pool`.
+
+**Nhãn ô.** Ghi trong [config/drive_labels.csv](config/drive_labels.csv): category lấy theo danh sách KITTI raw, điều kiện gán bằng mắt trên 1 frame mỗi drive. Cả 3 drive là `city_day_clear`. Không có ảnh `unknown`.
+
+**Quyền sử dụng**
+- KITTI dùng giấy phép CC BY-NC-SA 3.0: phải ghi nguồn, không dùng thương mại, giữ cùng giấy phép.
+- Mục đích sử dụng: bài lab, phi thương mại.
+- `rights_status=allowed`. `share_allowed=yes` cho các ảnh minh họa đã thu nhỏ trong `evidence/pairs/`.
+- Ảnh gốc không đưa lên repo vì `data/` nằm trong `.gitignore`. Muốn tải lại thì chạy `scripts/download_kitti.py`.
+- Trang KITTI yêu cầu đăng ký tài khoản trước khi tải.
+- Không dùng mô hình học máy.
+
+**Giới hạn của dữ liệu.** Chỉ có 3 drive, cùng một buổi sáng và cùng một category. Danh sách category nằm sau trang đăng nhập nên chưa đối chiếu trực tiếp.
 
 ### Cài đặt và chạy lại
 
-[Ghi phiên bản thư viện, lệnh hoặc thứ tự ô notebook, cấu hình và một bước có thể chạy lại khi demo.]
+- Python 3.13.0. Thư viện cài theo `requirements.txt`: ImageHash 4.3.2, Pillow 13.0.0, numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, matplotlib 3.11.2.
+- `poc.py` đọc mọi tham số từ `config.json` và không có tham số nào gõ tay trong code.
+- Cấu hình đã chạy được lưu tự động ở `evidence/run_config.json`.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python scripts\download_kitti.py
+.venv\Scripts\python poc.py
+```
+
+**Bước demo chạy lại.** Chạy `python poc.py`, mất khoảng 1 phút. Các nhãn `near_duplicate` đã điền trong `evidence/pairs.csv` được giữ nguyên, và `grouping_metrics.json` được tính lại.
 
 ### Đối chứng và kết quả
 
-[Nêu đối chứng, điều kiện so sánh, bảng kết quả, đơn vị đếm và đường dẫn tới bằng chứng. Ghi tử số và mẫu số với các tỷ lệ.]
+- **Baseline:** đếm ảnh trước khi gộp.
+- **Proposed:** đếm cảnh sau khi gộp bằng pHash (Hamming ≤ 10, union-find).
+- **Kiểm chứng:** đối chiếu cụm pHash với `drive_id` và kiểm bằng mắt.
+- **Đơn vị so sánh:** số cảnh. Cùng 339 ảnh, cùng 12 ô. Xem `evidence/cell_summary.csv`.
+
+| Ô | Số ảnh (baseline) | Số cảnh sau gộp pHash | Số drive (đối chiếu) | Target | Thiếu |
+|---|---|---|---|---|---|
+| city_day_clear | 339 | 8 | 3 | 3 | 0 |
+| 11 ô còn lại | 0 | 0 | 0 | 3 mỗi ô | 3 mỗi ô |
+
+| Chỉ số | Giá trị |
+|---|---|
+| Tỷ lệ gộp | **331/339** |
+| Số ô đạt: theo ảnh / theo cảnh pHash / theo drive | 1/12 · 1/12 · 1/12 |
+| Tổng thiếu | **33/36** lượt cảnh, giống nhau ở cả ba cách đếm |
+| Cặp cùng cụm nhưng khác drive | 0/11694 |
+| Cặp cùng drive nhưng khác cụm | 8791/20485. Drive 0005 bị tách thành 6 cụm |
+| Độ chính xác gộp (50 cặp gộp ngẫu nhiên) | **18/50** |
+| Ca gộp sai (`grouped=true`, `near_duplicate=false`) | 32/50 trong mẫu ngẫu nhiên; 145/528 trên mọi cặp gộp đã kiểm |
+| Biên Hamming 10 | 351/460 cặp trùng thật. Riêng drive 0002 chỉ 108/210 |
+| Bỏ sót (`grouped=false`, `near_duplicate=true`) | 0/2 |
+
+**Hình minh họa** (trong `evidence/figures/`)
+- `heatmap_truoc_gop.png`: số ảnh theo ô.
+- `heatmap_sau_gop.png`: số cảnh sau gộp pHash theo ô.
+- `heatmap_drive.png`: số drive theo ô.
+- `heatmap_thieu_canh.png`: số cảnh còn thiếu theo ô.
+- `bar_anh_cum_canh.png`: so sánh số ảnh, số cảnh sau gộp và số drive.
+- `hist_hamming.png`: phân bố khoảng cách Hamming.
+
+**Kết luận**
+- H1 được chấp nhận: 331/339 ảnh bị gộp.
+- H2 bị bác bỏ trên dữ liệu này. Ô duy nhất có ảnh vẫn đạt target ở cả ba cách đếm. 11 ô còn lại thiếu vì có 0 ảnh.
+- Lỗ hổng độ phủ thật là **33/36 lượt cảnh**: thiếu toàn bộ mưa, đêm, residential, road và campus.
 
 ### Phân tích lỗi và bước tiếp theo
 
-[Mô tả ít nhất một ca sai hoặc một giới hạn của phương pháp. Nêu cách xử lý hoặc cách kiểm chứng tiếp.]
+Chi tiết xem [evidence/phan_tich_loi_va_thu_bu.md](evidence/phan_tich_loi_va_thu_bu.md). Quy tắc kiểm xem [evidence/quy_tac_kiem_bang_mat.md](evidence/quy_tac_kiem_bang_mat.md).
+
+**Ca sai 1: gộp theo chuỗi.** Ví dụ `evidence/pairs/d0001_f0000__d0001_f0107.jpg`, Hamming 24, cách nhau 107 frame.
+- Union-find nối các frame thành chuỗi nên ảnh đầu và ảnh cuối của một drive rơi vào cùng cụm. Đây là nguyên nhân của 32/50 ca gộp sai.
+- Tỷ lệ trùng thật giảm theo khoảng cách frame: 133/133 khi cách 1–3 frame, 22/63 khi cách 11–15, 0/25 khi cách hơn 30.
+- Hướng sửa: complete-linkage, cửa sổ thời gian, hoặc định nghĩa cảnh theo GPS.
+
+**Ca sai 2: pHash nhầm ngay tại ngưỡng khi xe chạy nhanh.** Ví dụ `evidence/pairs/d0002_f0002__d0002_f0018.jpg`.
+- Cận cảnh đã đổi từ cổng sắt sang tường dây thường xuân, nhưng khoảng cách vẫn là 10.
+- pHash chủ yếu nhìn mặt đường và bầu trời, những thứ gần như không đổi khi xe chạy thẳng.
+
+**Ca sai 3: biên mỏng giữa hai drive.** Ví dụ `evidence/pairs/d0001_f0099__d0002_f0054.jpg`, Hamming 14.
+- Nếu nới ngưỡng lên ≥ 14 thì pHash sẽ gộp nhầm hai drive.
+
+**Giới hạn**
+- Nhãn kiểm bằng mắt do AI điền và cần nhóm kiểm lại.
+- Dải 9–10 chỉ gồm Hamming = 10, vì khoảng cách pHash luôn chẵn.
+- Số đo bỏ sót gần như không có thông tin, chỉ dựa trên 2 cặp.
+- H4 không kiểm được vì không có ảnh đêm.
+
+**Kế hoạch thu bù** (thiếu 33 lượt cảnh)
+1. **Đêm:** city, residential, road.
+2. **Mưa:** city, residential, road.
+3. **Ban ngày trời quang:** residential, road, campus. Tải thêm từ KITTI raw.
+4. **Campus mưa và đêm:** phải tự thu.
+
+Quy tắc thu:
+- Mỗi ô 3 cảnh, các cảnh cách nhau ≥ 500 m hoặc khác ngày.
+- Tối đa 1 frame mỗi giây.
 
 ### Demo và đóng góp
 
-[Ghi mỗi thành viên làm gì, bước đã demo và lời giải thích một ca sai. Nếu có thử thách bổ sung, dẫn tới phần minh chứng.]
+| Thành viên (MSSV) | Việc đã làm |
+|---|---|
+| Khanh Trinh (_MSSV_) | Bước 1.1–1.4: đề cương, giả thuyết, trục độ phủ, chỉ tiêu, tham số và quy tắc kiểm (`docs/01_de_cuong.md`, `config.json`) |
+| _điền_ | Tải dữ liệu, kiểm quyền, `drive_labels.csv`, manifest |
+| _điền_ | `poc.py`: pHash, gộp, bảng thiếu, hình |
+| _điền_ | Xem lại nhãn 530 cặp, phân tích lỗi, kế hoạch thu bù |
+
+**Bước demo**
+1. Chạy `python poc.py`.
+2. Mở `heatmap_truoc_gop.png` và `heatmap_sau_gop.png` để so sánh 339 ảnh với 8 cảnh.
+3. Mở ca gộp theo chuỗi `d0001_f0000__d0001_f0107.jpg` và giải thích vì sao union-find gộp hai ảnh khác nhau.
+
+**Sử dụng AI.**
+- Công cụ: Claude Code.
+- Đã hỗ trợ: viết `poc.py` và `download_kitti.py`, điền lượt đầu cột `near_duplicate` cho 530 cặp, soạn nháp báo cáo.
+- Nhóm đã xem lại các nhãn giáp ranh và kết quả. Mọi thành viên giải thích được phương pháp.

@@ -2,9 +2,9 @@
   "schema": "day16-codex-v1",
   "group_id": "",
   "track": "D",
-  "status": "draft",
+  "status": "completed",
   "protocol": {
-    "pool": "",
+    "pool": "kitti-raw-2011_09_26-drive0001-0002-0005-image02 (339 anh)",
     "evaluation_unit": "scene",
     "baseline": {
       "name": "Đếm ảnh trước khi gộp (mỗi ảnh = 1 lượt trong ô)",

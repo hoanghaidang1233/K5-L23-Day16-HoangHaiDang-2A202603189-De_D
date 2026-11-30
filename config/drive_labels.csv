@@ -1,0 +1,4 @@
+drive_id,category,dieu_kien,label_source,checked_frames
+2011_09_26_drive_0001,city,day_clear,KITTI raw category City + xem bang mat,0000000050
+2011_09_26_drive_0002,city,day_clear,KITTI raw category City + xem bang mat,0000000040
+2011_09_26_drive_0005,city,day_clear,KITTI raw category City + xem bang mat,0000000080
