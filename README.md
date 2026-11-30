@@ -186,10 +186,9 @@ python -m venv .venv
 
 **Kết luận**
 - H1 được chấp nhận: 331/339 ảnh bị gộp.
-- H2 bị bác bỏ trên dữ liệu này. Ô duy nhất có ảnh vẫn đạt target ở cả ba cách đếm. 11 ô còn lại thiếu vì có 0 ảnh.
+- H2 chưa kiểm được vì 339 ảnh chỉ nằm trong 1 ô. Ô đó đạt target 3 ở cả ba cách đếm, còn 11 ô còn lại thiếu vì có 0 ảnh. Như vậy không có ô nào để so "đủ theo ảnh nhưng thiếu theo cảnh". Bước tiếp theo là thêm 1 drive ban ngày cho mỗi loại residential, road, campus từ KITTI raw, rồi chạy lại `poc.py` với chỉ tiêu giữ nguyên.
 - Lỗ hổng độ phủ thật là **33/36 lượt cảnh**: thiếu toàn bộ mưa, đêm, residential, road và campus.
 - pHash kết hợp union-find **không dùng được làm bộ đếm cảnh**: vừa gộp sai (chỉ 18/50 cặp gộp ngẫu nhiên là trùng thật), vừa tách thừa (8 cụm so với 3 drive; riêng drive 0005 bị tách thành 6 cụm). Nếu chỉ tiêu là 4–8 cảnh/ô, đếm theo pHash sẽ báo ô `city_day_clear` đạt, trong khi đếm theo drive đã xác minh thì ô đó vẫn thiếu. Vì vậy số thiếu chính thức tính theo `drive_id`.
-- H2 chưa kiểm được vì 339 ảnh chỉ nằm trong 1 ô. Bước tiếp theo là thêm 1 drive ban ngày cho mỗi loại residential, road, campus từ KITTI raw, rồi chạy lại `poc.py` với chỉ tiêu giữ nguyên.
 
 ### Phân tích lỗi và bước tiếp theo
 
@@ -234,3 +233,8 @@ Quy tắc thu:
 1. Chạy `python poc.py`.
 2. Mở `heatmap_truoc_gop.png` và `heatmap_sau_gop.png` để so sánh 339 ảnh với 8 cảnh.
 3. Mở ca gộp theo chuỗi `d0001_f0000__d0001_f0107.jpg` và giải thích vì sao union-find gộp hai ảnh khác nhau.
+
+**Sử dụng AI.**
+- Công cụ: Claude Code.
+- Đã hỗ trợ: viết `poc.py` và `scripts/download_kitti.py`, điền lượt đầu cột `near_duplicate` cho 530 cặp (xem `evidence/quy_tac_kiem_bang_mat.md`), soạn nháp báo cáo.
+- Nhóm đã xem lại nhãn và kết quả. Mọi thành viên giải thích được phương pháp.

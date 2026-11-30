@@ -19,7 +19,7 @@ Nguồn số liệu: `evidence/grouping_metrics.json`, `evidence/cell_summary.cs
 | Giả thuyết | Kết quả | Lý do |
 |---|---|---|
 | H1 | **Chấp nhận** | Tỷ lệ gộp 331/339, lớn hơn rất nhiều ngưỡng 10% |
-| H2 | **Bác bỏ trên dữ liệu này** | Không có ô nào "đủ theo ảnh nhưng thiếu theo cảnh". Ô duy nhất có ảnh có 8 cụm pHash và 3 drive, đều ≥ 3. Các ô khác có 0 ảnh nên thiếu theo cả hai cách |
+| H2 | **Chưa kiểm được** | 339 ảnh chỉ nằm trong 1 ô. Ô đó có 8 cụm pHash và 3 drive, đều ≥ 3. Các ô khác có 0 ảnh nên thiếu theo cả hai cách. Không có ô nào để so "đủ theo ảnh nhưng thiếu theo cảnh" |
 | H3 | **Đúng nhưng không phân biệt được** | `day_rain` và `night` có 0 ảnh. Nhưng các ô `residential`, `road`, `campus` ban ngày trời quang cũng có 0 ảnh |
 | H4 | **Không kiểm được** | Không có ảnh đêm |
 
