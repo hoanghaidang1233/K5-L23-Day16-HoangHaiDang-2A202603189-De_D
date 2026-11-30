@@ -1,0 +1,47 @@
+{
+  "_note": "Tham so chot o buoc 1.2-1.4. Script cua nhom doc file nay, khong go tay lai tham so.",
+  "coverage_axes": {
+    "category": [
+      "city",
+      "residential",
+      "road",
+      "campus"
+    ],
+    "dieu_kien": [
+      "day_clear",
+      "day_rain",
+      "night"
+    ]
+  },
+  "cell_id_format": "{category}_{dieu_kien}",
+  "target_per_cell": 3,
+  "phash": {
+    "library": "ImageHash==4.3.2",
+    "function": "imagehash.phash",
+    "hash_size": 8,
+    "bits": 64,
+    "max_hamming": 10,
+    "compare": "<="
+  },
+  "grouping": "union-find tren moi cap co Hamming <= 10; moi thanh phan lien thong = 1 canh",
+  "sampling": {
+    "use_all_images": true,
+    "n_images_expected": 339,
+    "step": 1
+  },
+  "seed": 42,
+  "seed_used_for": "chon mau cap anh de kiem bang mat; buoc gop la tat dinh nen baseline/proposed seed = null",
+  "audit": {
+    "all_grouped_pairs_if_at_most": 100,
+    "else_random_grouped_pairs": 50,
+    "boundary_band": [
+      9,
+      10
+    ],
+    "near_miss_band": [
+      11,
+      14
+    ],
+    "near_miss_sample": 20
+  }
+}

@@ -1,1 +1,13 @@
 cell_id,target
+city_day_clear,3
+city_day_rain,3
+city_night,3
+residential_day_clear,3
+residential_day_rain,3
+residential_night,3
+road_day_clear,3
+road_day_rain,3
+road_night,3
+campus_day_clear,3
+campus_day_rain,3
+campus_night,3

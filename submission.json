@@ -7,17 +7,20 @@
     "pool": "",
     "evaluation_unit": "scene",
     "baseline": {
-      "name": "",
+      "name": "Đếm ảnh trước khi gộp (mỗi ảnh = 1 lượt trong ô)",
       "seed": null
     },
     "proposed": {
-      "name": "",
+      "name": "Đếm cảnh sau khi gộp ảnh gần trùng bằng pHash (Hamming ≤ 10)",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
+    "split_rule": "So sánh hai cách đếm trên cùng toàn bộ 339 ảnh của pool và cùng 12 ô category × dieu_kien; không lấy mẫu con, không chia train/test.",
+    "verification_rule": "Kiểm bằng mắt: toàn bộ cặp đã gộp nếu ≤ 100 cặp, nếu không thì 50 cặp ngẫu nhiên (seed = 42); cộng mọi cặp ở biên Hamming 9–10 và 20 cặp gần ngưỡng 11–14 (seed = 42). Ghi vào evidence/pairs.csv.",
     "scene_basis": "verified",
-    "coverage_axes": [],
-    "grouping_rule": ""
+    "coverage_axes": [
+      "category",
+      "dieu_kien"
+    ],
+    "grouping_rule": "pHash 64 bit (imagehash.phash, hash_size = 8); hai ảnh có Hamming ≤ 10 nối với nhau; mỗi thành phần liên thông (union-find) là một cảnh."
   }
 }
