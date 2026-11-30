@@ -63,7 +63,11 @@
       "tu": 530,
       "mau": 530
     },
-    "do_chinh_xac_gop": {
+    "do_chinh_xac_gop_uoc_luong_mau_ngau_nhien": {
+      "tu": 18,
+      "mau": 50
+    },
+    "ty_le_trung_that_moi_cap_gop_da_kiem": {
       "tu": 383,
       "mau": 528
     },

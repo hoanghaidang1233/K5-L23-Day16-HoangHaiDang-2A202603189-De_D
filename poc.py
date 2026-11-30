@@ -283,7 +283,12 @@ def review_stats(pairs, detail):
     nd = rev.near_duplicate == "true"
     out = {
         "da_kiem": frac(len(rev), len(pairs)),
-        "do_chinh_xac_gop": frac((g & nd).sum(), g.sum()),
+        # Uoc luong khong lech: chi tinh tren mau cap gop chon ngau nhien (seed).
+        "do_chinh_xac_gop_uoc_luong_mau_ngau_nhien": frac(
+            (g & nd & rev.loai.str.contains("gop_ngau_nhien", regex=False)).sum(),
+            (g & rev.loai.str.contains("gop_ngau_nhien", regex=False)).sum()),
+        # Lech ve phia bien Hamming = 10 (chiem 460/528 cap); chi de mo ta, khong dung lam do chinh xac.
+        "ty_le_trung_that_moi_cap_gop_da_kiem": frac((g & nd).sum(), g.sum()),
         "gop_sai_grouped_true_nd_false": frac((g & ~nd).sum(), g.sum()),
         "bo_sot_grouped_false_nd_true": frac((~g & nd).sum(), (~g).sum()),
         "theo_loai": {},

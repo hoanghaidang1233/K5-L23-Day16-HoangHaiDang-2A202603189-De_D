@@ -80,12 +80,17 @@ Nếu nhóm vẫn chọn lấy 1/5: lấy khung hình đầu của mỗi nhóm 5
 
 **Rủi ro của union-find:** cụm có thể bị nối dây chuyền. A giống B, B giống C, nên A và C bị gộp chung dù khác nhau. Khi kiểm, cần xem cả cặp xa nhất trong mỗi cụm lớn, và ghi ca nào gặp vào phần phân tích lỗi.
 
-## 8. Còn mở (người phụ trách điền)
+## 8. Trạng thái các mục mở (cập nhật 2026-11-30, sau khi chạy `poc.py`)
 
-- [ ] `group_id` của nhóm trong `submission.json`
-- [ ] Tên và nguồn kho trong `protocol.pool`
-- [ ] Giấy phép của 339 ảnh, ghi vào `data_manifest.csv`
-- [ ] Nguồn có mã chuỗi hoặc mã chuyến gốc không? Nếu không có thì đổi `scene_basis` thành `estimate`.
-- [ ] Nhãn category và dieu_kien lấy từ đâu (nhãn sẵn của nguồn hay nhóm tự gán)? Nếu tự gán, ghi rõ ai gán và theo tiêu chí nào.
+- [ ] `group_id` của nhóm trong `submission.json`: **vẫn còn trống**
+- [x] Pool: KITTI raw, 3 drive 2011_09_26 (0001, 0002, 0005), camera `image_02`, 339 ảnh
+- [x] Giấy phép: CC BY-NC-SA 3.0, ghi ở `data_manifest.csv`
+- [x] Cảnh có mã gốc là `drive_id`, nên giữ `scene_basis = verified`. Cụm pHash chỉ là phương pháp đề xuất, được đem đối chiếu với mã này.
+- [x] Category lấy theo danh sách KITTI raw; điều kiện thời tiết/thời điểm gán bằng mắt, xem `config/drive_labels.csv`
+
+**Ghi chú sau khi đo**
+- Dải biên 9–10 ở mục 7 trên thực tế chỉ có Hamming = 10. Mỗi pHash 64 bit có đúng 32 bit 1 (vì so với trung vị), nên khoảng cách giữa hai hash luôn là số chẵn.
+- Toàn bộ 339 ảnh rơi vào một ô `city_day_clear`, nên H2 chưa kiểm được. H3 và H4 cũng không phân biệt được vì không có ảnh mưa hay đêm. Kết quả đo xem `evidence/phan_tich_loi_va_thu_bu.md`.
+- Chỉ tiêu 3 cảnh/ô được chốt **trước** khi xem dữ liệu, không được sửa lại cho khớp kết quả.
 
 Tài liệu tham khảo: Zauner (2010), *Implementation and Benchmarking of Perceptual Image Hash Functions*; tài liệu thư viện ImageHash (https://github.com/JohannesBuchner/imagehash).
